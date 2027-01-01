@@ -406,6 +406,8 @@ window.YIKI_LOCALES['en-US'] = {
     planEdTitle: "Their schedule",
     planEdSub: "Shows on the “today” board on their home screen",
     planTextPh: "e.g. Sarah visits, Adult day program, Doctor visit",
+    holTalkLead: "Something to talk about: ",
+    holTalk: {"New Year's Day": ["How did your family welcome the new year when you were young?", "Where would you like to go this year?"], "Valentine's Day": ["How did you two first meet?", "What was a favorite song to dance to?"], "Easter Sunday": ["What did Easter morning look like when you were a child?", "What was on the table for Easter dinner?"], "Mother's Day": ["What was your mother's best dish?", "What is the happiest part of being a mother?"], "Father's Day": ["What kind of work did your father do?", "Where did your father like to take you?"], "Independence Day": ["Where did you watch the fireworks as a kid?", "What was at the Fourth of July cookout?"], "Canada Day": ["Where did you watch the fireworks as a kid?", "What is your favourite place in Canada?"], "Halloween": ["What was your favorite costume?", "What candy did you hope for most?"], "Thanksgiving": ["Who cooked Thanksgiving dinner in your family?", "Which dish could you never skip?"], "Christmas Eve": ["What were Christmas Eve traditions in your home?", "What carol do you like best?"], "Christmas Day": ["What was the best present you ever received?", "Who came to the house at Christmas?"], "New Year's Eve": ["What made you happy this year?", "Who would you like to see more of next year?"]},
     holSoon: (n,h)=>n===1?`Tomorrow is ${h}`:`${h} is in ${n} days`,
     orientNone: "Nothing special today.",
     holToday: n=>`Today is ${n}`,
