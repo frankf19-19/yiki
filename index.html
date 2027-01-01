@@ -1381,6 +1381,7 @@ figure.lowres img{outline:3px dashed var(--red);outline-offset:-3px}
 html.hc .orient .hol{background:#fff}
 .hol-soon{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 14px;border-radius:14px;background:#FBE3D6;border:1.5px solid var(--ink);font-weight:700;line-height:1.4}.hol-soon .ico{width:20px;height:20px;flex:none}html.hc .hol-soon{background:#fff}
 .hol-soon{align-items:flex-start}.hol-soon>div{min-width:0}.hol-soon b{display:block}.hol-soon .ico{margin-top:3px}.hol-q{display:block;font-weight:400;margin-top:2px;line-height:1.5}
+.wd-h{display:block;width:fit-content;align-self:flex-start;margin:4px 0 6px;padding:2px 12px;border-radius:999px;border:1.5px solid #2B2621;background:#FBE3D6;font-weight:700;font-size:1.05em;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </style>
 </head>
 <body>
@@ -1392,7 +1393,7 @@ html.hc .orient .hol{background:#fff}
 /* ======================================================================
    憶起玩 Yiki — v0.2.0 視覺精緻化版
    ====================================================================== */
-const BUILD = '2.53.0';
+const BUILD = '2.54.0';
 const STORE_KEY = 'yiki.v1';
 
 /* ---------- 狀態 ---------- */
@@ -2807,7 +2808,7 @@ function renderWall(){
     <div class="wall-sheet" tabindex="0" role="region" aria-label="${esc(U.wallTitle(name))}">
       <div class="wall-head"><h1>${esc(U.wallTitle(name))}</h1>${sos ? `<div class="wall-sos">${ico('phone')} ${esc(U.wallCall(sos[0]))} <b>${esc(sos[1])}</b></div>` : ''}</div>
       <div class="wall-grid ${/^en/.test(S.locale)?'lat':''}">${days.map((d,i) => { const ps = plansFor(d);
-        return `<div class="wall-day ${i===0?'first':''}"><div class="wd-w">${esc(U.weekdayFull[d.getDay()])}</div><div class="wd-d">${esc(U.wallDate(d))}</div>
+        return `<div class="wall-day ${i===0?'first':''}"><div class="wd-w">${esc(U.weekdayFull[d.getDay()])}</div><div class="wd-d">${esc(U.wallDate(d))}</div>${holidayToday(d) ? `<div class="wd-h">${esc(holidayToday(d))}</div>` : ''}
           <div class="wd-plans">${ps.map(p=>`<div class="wd-p">${p.time?`<b>${esc(fmtT(p.time))}</b>`:''}<span>${esc(p.text)}</span></div>`).join('')}</div>
           ${meds.length ? `<div class="wd-meds"><div class="wd-ml">${esc(U.wallMeds)}</div>${meds.map(({t,names})=>`<div class="wd-m"><span class="box"></span><span><b>${esc(t)}</b> ${esc(names.join(/^(zh|ja)/.test(S.locale) ? '、' : ', '))}</span></div>`).join('')}</div>` : ''}
         </div>`; }).join('')}</div>
