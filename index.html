@@ -1377,6 +1377,8 @@ figure.lowres img{outline:3px dashed var(--red);outline-offset:-3px}
 .rt-grid label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
 .rt-grid input{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);min-height:44px}
 .media-xfer{margin-top:16px;padding-top:12px;border-top:1.5px dashed var(--line)}.media-xfer .hint{margin:4px 0 10px}
+.orient .hol{display:inline-block;align-self:flex-start;margin:2px 0;padding:2px 10px;border-radius:999px;background:#FBE3D6;border:1.5px solid var(--ink);font-weight:700;font-size:calc(16px*var(--fs));line-height:1.4}
+html.hc .orient .hol{background:#fff}
 </style>
 </head>
 <body>
@@ -1388,7 +1390,7 @@ figure.lowres img{outline:3px dashed var(--red);outline-offset:-3px}
 /* ======================================================================
    憶起玩 Yiki — v0.2.0 視覺精緻化版
    ====================================================================== */
-const BUILD = '2.50.0';
+const BUILD = '2.51.0';
 const STORE_KEY = 'yiki.v1';
 
 /* ---------- 狀態 ---------- */
@@ -2522,13 +2524,16 @@ function plansFor(d=new Date()){
   const k = todayKey(d), w = d.getDay();
   return (S.plans||[]).filter(p => p.kind==='weekly' ? p.dow===w : p.date===k).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
 }
+const holidayToday = (d=new Date()) => (L.holidays && L.holidays[todayKey(d)]) || '';
 function orientBoardHTML(){
   const now = new Date(), part = dayPart(), ps = plansFor(now);
+  const hol = holidayToday(now);
   return `<button class="orient" data-act="orient-speak">
     <span class="cal"><span class="cm">${esc(U.calMonth(now.getFullYear(), now.getMonth()+1))}</span><span class="cd">${now.getDate()}</span><span class="cw">${esc(U.weekdayFull[now.getDay()])}</span></span>
     <span class="ob">
       <span class="now">${ico(part==='evening'||part==='night'?'moon':'sun')}${esc(U.partNow[part])}</span>
-      ${ps.length ? `<span class="plans">${ps.slice(0,3).map(p=>`<span class="pl1">${p.time?`<b>${esc(fmtT(p.time))}</b>`:''}${esc(p.text)}</span>`).join('')}</span>` : `<span class="noplan">${esc(U.planNone)}</span>`}
+      ${hol ? `<span class="hol">${esc(U.holToday(hol))}</span>` : ''}
+      ${ps.length ? `<span class="plans">${ps.slice(0,3).map(p=>`<span class="pl1">${p.time?`<b>${esc(fmtT(p.time))}</b>`:''}${esc(p.text)}</span>`).join('')}</span>` : (hol ? '' : `<span class="noplan">${esc(U.planNone)}</span>`)}
     </span>
     <span class="spk">${ico('speaker')}</span>
   </button>`;
@@ -3543,7 +3548,7 @@ document.addEventListener('click', e => {
     case 'sum-print': try{ window.print(); }catch(e){ toast(U.printFallback); } break;
     case 'sum-copy': { const t=$('#sumtxt').value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast(U.summaryCopied)).catch(()=>{ const ta=$('#sumtxt'); ta.classList.remove('sr'); ta.removeAttribute('aria-hidden'); ta.removeAttribute('tabindex'); ta.style.cssText='width:100%;height:200px;font-size:13px'; ta.select(); toast(U.copyFallback); }); break; }
     case 'flow-end': flowEnd(); break;
-    case 'orient-speak': { const now=new Date(); speak(U.orientSay(now, dayPart(), plansFor(now).map(p=>Object.assign({},p,{time:p.time?fmtT(p.time):''})))); break; }
+    case 'orient-speak': { const now=new Date(); const hol=holidayToday(now); let say=U.orientSay(now, dayPart(), plansFor(now).map(p=>Object.assign({},p,{time:p.time?fmtT(p.time):''}))); if(hol) say = say.replace(U.orientNone, '').trim() + ' ' + U.holToday(hol) + (/^(zh|ja)/.test(S.locale) ? '。' : '.'); speak(say); break; }
     case 'plan-add': { const t=$('#plantext').value.trim(); if(!t){ toast(U.planTextPh); $('#plantext').focus(); break; }
       if((S.plans||[]).length >= 20){ toast(U.planFull); break; }
       let w=$('#planwhen').value; const tm=$('#plantime').value; const p={ id: Date.now().toString(36), text:t, time:tm||'' };
