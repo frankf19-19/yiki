@@ -407,6 +407,7 @@ window.YIKI_LOCALES['ko-KR'] = {
     planEdTitle: "어르신 일정",
     planEdSub: "어르신 홈 화면의 \"오늘 할 일\"에 보여요",
     planTextPh: "예: 아들이 와요, 주간보호센터, 병원 진료",
+    holSoon: (n,h)=>n===1?`내일은 ${h}`:`${n}일 뒤는 ${h}`,
     orientNone: "오늘은 특별한 일이 없어요.",
     holToday: n=>`오늘은 ${n}`,
     mediaTitle: "사진과 녹음",

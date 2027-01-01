@@ -406,6 +406,7 @@ window.YIKI_LOCALES['en-US'] = {
     planEdTitle: "Their schedule",
     planEdSub: "Shows on the “today” board on their home screen",
     planTextPh: "e.g. Sarah visits, Adult day program, Doctor visit",
+    holSoon: (n,h)=>n===1?`Tomorrow is ${h}`:`${h} is in ${n} days`,
     orientNone: "Nothing special today.",
     holToday: n=>`Today is ${n}`,
     mediaTitle: "Photos and recordings",

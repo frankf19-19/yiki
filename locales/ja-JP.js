@@ -407,6 +407,7 @@ window.YIKI_LOCALES['ja-JP'] = {
     planEdTitle: "ご本人の予定",
     planEdSub: "ご本人のホームの「今日の予定」に表示されます",
     planTextPh: "例：息子が来る、デイサービス、通院",
+    holSoon: (n,h)=>n===1?`明日は${h}です`:`あと${n}日で${h}です`,
     orientNone: "今日はとくに予定はありません。",
     holToday: n=>`今日は${n}です`,
     mediaTitle: "写真と録音",
