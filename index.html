@@ -1388,7 +1388,7 @@ figure.lowres img{outline:3px dashed var(--red);outline-offset:-3px}
 /* ======================================================================
    憶起玩 Yiki — v0.2.0 視覺精緻化版
    ====================================================================== */
-const BUILD = '2.49.2';
+const BUILD = '2.50.0';
 const STORE_KEY = 'yiki.v1';
 
 /* ---------- 狀態 ---------- */
@@ -2481,7 +2481,7 @@ function renderFamily0(){
       <div class="form-row"><label>${esc(U.soundLbl)}</label><div class="seg" id="sd"><button data-v="1" class="${S.sound?'on':''}">${esc(U.on)}</button><button data-v="0" class="${!S.sound?'on':''}">${esc(U.off)}</button></div></div>
       <div class="form-row"><label>${esc(U.dataTitle)}</label><div class="hint" style="margin:0 0 8px">${esc(U.dataHint)}</div>${storageMeterHTML()}
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="small-btn" data-act="export">${esc(U.exportBtn)}</button><button class="small-btn" data-act="import">${esc(U.importBtn)}</button>${S.demo ? `<button class="small-btn" data-act="demo-clear">${esc(U.demoClear)}</button>` : `<button class="small-btn" data-act="demo-add">${esc(U.demoAdd)}</button>`}</div>
-        <input type="file" id="impfile" accept="application/json,.json" hidden></div>
+        <input type="file" id="impfile" accept="application/json,.json,text/plain,.txt" hidden></div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px">
         <button class="small-btn danger" data-act="reset">${esc(U.resetData)}</button>
         <button class="save-btn" data-act="save">${esc(U.save)}</button>
@@ -2666,8 +2666,9 @@ async function mediaSend(){
   if(!(S.photos||[]).length && !(S.story||[]).length && !note){ toast(U.mediaNone); return; }
   const json = JSON.stringify({ app:'yiki', kind:'media', build:BUILD, fc:S.familyCode, photos:S.photos||[], story:S.story||[], note });
   const name = 'yiki-photos-' + todayKey() + '.json';
-  try{ const file = new File([json], name, { type:'application/json' });
-    if(navigator.canShare && navigator.canShare({ files:[file] })){ try{ await navigator.share({ files:[file], title: L.brand.name }); return; }catch(e){ if(e && e.name === 'AbortError') return; } } }catch(_){}
+  for(const [nm, type] of [[name, 'application/json'], [name.replace(/\.json$/, '.txt'), 'text/plain']]){
+    try{ const file = new File([json], nm, { type });
+      if(navigator.canShare && navigator.canShare({ files:[file] })){ try{ await navigator.share({ files:[file], title: L.brand.name }); return; }catch(e){ if(e && e.name === 'AbortError') return; } } }catch(_){} }
   try{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], { type:'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast(U.mediaSaved); }catch(_){ toast(U.fbCopyFail); }
 }
 function mediaMerge(j){
@@ -3458,7 +3459,7 @@ function trendChart(days){
   const pts = days.map((k,i)=>({k,i,v:dayAvg(k)})).filter(p=>p.v!==null);
   const path = pts.map((p,j)=>`${j?'L':'M'}${x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
   const area = pts.length>1 ? `${path} L${x(pts[pts.length-1].i)},${y(0)} L${x(pts[0].i)},${y(0)} Z` : '';
-  const ticks = [0,7,14,21,27].map(i=>`<text x="${x(i)}" y="${H-8}" text-anchor="middle" class="axis">${days[i].slice(5).replace('-','/')}</text>`).join('');
+  const ticks = [0,7,14,21,27].map(i=>`<text x="${i===27?Math.min(W-2,x(i)+16):x(i)}" y="${H-8}" text-anchor="${i===27?'end':'middle'}" class="axis">${days[i].slice(5).replace('-','/')}</text>`).join('');
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(U.ariaTrend)}"><defs><linearGradient id="garea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5D04E" stop-opacity=".55"/><stop offset="1" stop-color="#3E9A72" stop-opacity="0"/></linearGradient></defs>
     <g class="grid">${[0,50,100].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-8}" y="${y(v)+6}" text-anchor="end" class="axis">${v}</text>`).join('')}</g>${ticks}
     ${area?`<path d="${area}" fill="url(#garea)"/>`:''}
